@@ -1,91 +1,105 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Order;
+use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class OrderController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        $orders = Order::with('user','product')->orderBy('created_at', 'desc')->paginate(15);
+        $orders = Order::with(['user', 'items.product'])->orderBy('created_at', 'desc')->paginate(15);
         return view('orders.index', compact('orders'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-            $clients = \App\Models\User::all();
-            $products = \App\Models\Product::all();
-            return view('orders.create', compact('clients','products'));
+        $clients = \App\Models\User::all();
+        $products = Product::all();
+        return view('orders.create', compact('clients', 'products'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         $request->validate([
-            'user_id' => 'required|exists:users',
-            'product_id' => 'required|exists:products',
-            'quantity' => 'required|integer|max:3',
-            'unit_price' => 'required|integer',
-            'price' => 'required|integer',
+            'user_id'    => 'required|exists:users,id',
+            'product_id' => 'required|exists:products,id',
+            'quantity'   => 'required|integer|min:1',
+            'unit_price' => 'required|numeric|min:0',
         ]);
 
-        Order::create($request->all());
+        DB::transaction(function () use ($request) {
+            $product = Product::findOrFail($request->product_id);
+            $total = $request->quantity * $request->unit_price;
 
-        return redirect()->route('orders.index')
-            ->with('success', 'Producto creado correctamente.');
+            $order = Order::create([
+                'user_id'        => $request->user_id,
+                'total'          => $total,
+                'status'         => 'Pendiente',
+                'payment_method' => null,
+            ]);
+
+            $order->items()->create([
+                'product_id' => $product->id,
+                'price'      => $request->unit_price,
+                'quantity'   => $request->quantity,
+            ]);
+        });
+
+        return redirect()->route('orders.index')->with('success', 'Venta registrada correctamente.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Order $order)
     {
-        return view('orders.show',compact('order'));
+        $order->load(['user', 'items.product']);
+
+        if (Auth::id() !== $order->user_id && (Auth::user()->is_admin ?? false) === false) {
+            abort(403);
+        }
+
+        return view('orders.show', compact('order'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Order $order)
+    public function payment(Order $order)
     {
-        $clients = \App\Models\User::all();
-        $products = \App\Models\Product::all();
-        return view('orders.edit', compact('clients', 'products'));
+        if (Auth::id() !== $order->user_id && (Auth::user()->is_admin ?? false) === false) {
+            abort(403);
+        }
+
+        $methods = [
+            'tarjeta' => 'Tarjeta (prueba)',
+            'transferencia' => 'Transferencia bancaria',
+            'efectivo' => 'Efectivo / Contra entrega',
+        ];
+
+        return view('orders.payment', compact('order', 'methods'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Order $order)
+    public function pay(Request $request, Order $order)
     {
+        if (Auth::id() !== $order->user_id && (Auth::user()->is_admin ?? false) === false) {
+            abort(403);
+        }
+
         $request->validate([
-            'user_id' => 'required|exists:users',
-            'product_id' => 'required|exists:products',
-            'quantity' => 'required|integer|max:3',
-            'unit_price' => 'required|integer',
-            'price' => 'required|integer',
+            'payment_method' => 'required|string',
         ]);
 
-        $order->update($request->all());
+        $order->payment_method = $request->payment_method;
+        $order->status = 'Pagado';
+        $order->paid_at = now();
+        $order->save();
 
-        return redirect()->route('orders.index')->with('success', 'Producto actualizado correctamente.');
+        return redirect()->route('orders.show', $order->id)->with('success', 'Pago registrado correctamente.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Order $order)
+    public function track($id)
     {
-        $order->delete();
-        return redirect()->route('products.index')->with('success', 'Producto eliminado correctamente.');
+        $order = Order::with('items.product')->findOrFail($id);
+        return view('orders.track', compact('order'));
     }
 }

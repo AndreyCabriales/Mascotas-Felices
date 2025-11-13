@@ -1,0 +1,173 @@
+/* 🎨 Paleta de colores principal */
+:root {
+    --color-principal: #6b5b95;
+    --color-secundario: #feb236;
+    --color-fondo: #fdfdfd;
+    --color-texto: #333;
+    --color-borde: #ddd;
+}
+
+/* 🔤 Tipografía y base */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    margin: 0;
+    padding: 0;
+}
+
+/* 🧭 Enlaces */
+a {
+    color: var(--color-principal);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-secundario);
+}
+
+/* 🪪 Tarjetas */
+.card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    padding: 1.5rem 2rem;
+    margin: 1.5rem auto;
+    max-width: 700px;
+}
+
+/* 🧾 Encabezados */
+h1, h2, h3 {
+    color: var(--color-principal);
+    margin-bottom: 1rem;
+}
+
+/* 🧍 Formularios */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: 600;
+    color: var(--color-principal);
+    margin-bottom: 5px;
+}
+
+input, textarea, select {
+    padding: 10px 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--color-principal);
+}
+
+/* 🧈 Botones */
+.btn {
+    display: inline-block;
+    background-color: var(--color-principal);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn:hover {
+    background-color: var(--color-secundario);
+    color: #222;
+}
+
+/* Botón secundario */
+.btn-secondary {
+    background-color: var(--color-secundario);
+    color: #222;
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-principal);
+    color: #fff;
+}
+
+/* 🧾 Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-borde);
+    text-align: left;
+}
+
+th {
+    background-color: var(--color-principal);
+    color: #fff;
+}
+
+tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* 🧠 Alertas / mensajes */
+.alert {
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin: 1rem 0;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* 🦶 Footer */
+footer {
+    text-align: center;
+    padding: 1rem 0;
+    background: var(--color-principal);
+    color: #fff;
+    font-size: 0.9rem;
+    border-top: 3px solid var(--color-secundario);
+}
+
+/* 📱 Responsive */
+@media (max-width: 600px) {
+    .card {
+        padding: 1rem;
+    }
+
+    table, th, td {
+        font-size: 0.9rem;
+    }
+
+    input, textarea, select {
+        font-size: 0.9rem;
+    }
+}

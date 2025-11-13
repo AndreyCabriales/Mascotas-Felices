@@ -1,18 +1,39 @@
 @extends('layouts.main_template')
 
+@section('title', 'Inicio')
+
 @section('content')
 <style>
+  :root {
+    --azul-claro: #8ecae6;
+    --lila-suave: #bdb2ff;
+    --verde-claro: #caffbf;
+    --blanco: #ffffff;
+    --gris-suave: #f8f9fa;
+    --sombra: rgba(0, 0, 0, 0.1);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* ===== HERO ===== */
   .hero {
     background: linear-gradient(90deg, var(--azul-claro), var(--lila-suave));
     color: #222;
     text-align: center;
     padding: 4rem 2rem;
     border-radius: 20px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    box-shadow: 0 5px 15px var(--sombra);
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
   }
 
   .hero h1 {
-    font-size: 2.5rem;
+    font-size: 2.8rem;
     margin-bottom: 1rem;
   }
 
@@ -22,8 +43,57 @@
     margin: 0 auto;
   }
 
+  .btn-hero {
+    display: inline-block;
+    background: #fff;
+    color: #222;
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 0.8rem 1.5rem;
+    margin-top: 1.5rem;
+    box-shadow: 0 3px 8px var(--sombra);
+    transition: 0.3s ease;
+  }
+
+  .btn-hero:hover {
+    background: var(--verde-claro);
+    transform: translateY(-3px);
+  }
+
+  /* ===== CATEGORÍAS ===== */
+  .categories {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .category {
+    background: var(--verde-claro);
+    color: #222;
+    padding: 0.6rem 1.3rem;
+    border-radius: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 3px 6px var(--sombra);
+  }
+
+  .category:hover {
+    background: var(--lila-suave);
+    transform: scale(1.05);
+  }
+
+  /* ===== PRODUCTOS ===== */
   .products-section {
-    margin-top: 3rem;
+    margin-top: 4rem;
+  }
+
+  .products-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: #333;
   }
 
   .products-grid {
@@ -36,18 +106,18 @@
   .product-card {
     background: var(--blanco);
     border-radius: 16px;
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 5px 10px var(--sombra);
     overflow: hidden;
     transition: 0.3s;
   }
 
   .product-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-5px);
   }
 
   .product-card img {
     width: 100%;
-    height: 200px;
+    height: 220px;
     object-fit: cover;
   }
 
@@ -57,66 +127,50 @@
 
   .product-info h3 {
     font-size: 1.2rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
+    color: #222;
   }
 
   .product-info p {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     color: #555;
+    line-height: 1.3rem;
   }
 
   .price {
     font-weight: bold;
     font-size: 1.1rem;
-    margin-top: 0.5rem;
+    color: #333;
+    margin-top: 0.7rem;
   }
 
   .btn-add {
-    background: var(--verde-claro);
+    background: var(--azul-claro);
     color: #222;
     border: none;
     border-radius: 10px;
-    padding: 0.5rem 1rem;
+    padding: 0.6rem 1rem;
     cursor: pointer;
-    margin-top: 0.7rem;
+    margin-top: 0.8rem;
     transition: 0.3s;
     font-weight: 600;
+    width: 100%;
   }
 
   .btn-add:hover {
-    background: var(--azul-claro);
-  }
-
-  .categories {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-top: 2rem;
-  }
-
-  .category {
     background: var(--verde-claro);
-    color: #222;
-    padding: 0.5rem 1rem;
-    border-radius: 10px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: 0.3s;
   }
 
-  .category:hover {
-    background: var(--lila-suave);
-  }
 </style>
 
 <div class="container">
 
   {{-- HERO SECTION --}}
   <section class="hero">
-    <h1>🐶 Bienvenido a Mascotas Felices 🐱</h1>
-    <p>Tu tienda favorita para consentir a tus mascotas. Encuentra juguetes, alimentos, accesorios y mucho más con un solo clic.</p>
-    <a href="#products" class="btn" style="margin-top:1rem;">Explorar Productos</a>
+    <h1>🐾 Bienvenido a Mascotas Felices 🐾</h1>
+    <p>La tienda ideal para cuidar, alimentar y consentir a tus mascotas.  
+    Productos seleccionados con amor, calidad y los mejores precios.</p>
+    <a href="#products" class="btn-hero">Explorar Productos</a>
   </section>
 
   {{-- CATEGORÍAS --}}
@@ -130,23 +184,27 @@
 
   {{-- PRODUCTOS --}}
   <section id="products" class="products-section">
-    <h2 style="text-align:center;">Nuestros Productos</h2>
+    <h2>Nuestros Productos</h2>
 
     <div class="products-grid">
-      @foreach($products as $p)
-      <div class="product-card">
-        <img src="{{ $p->image ? asset('storage/'.$p->image) : 'https://placekitten.com/400/300' }}" alt="{{ $p->nombre }}">
-        <div class="product-info">
-          <h3>{{ $p->name }}</h3>
-          <p>{{ Str::limit($p->description, 80) }}</p>
-          <p class="price">${{ number_format($p->price, 2) }}</p>
-          <form action="{{ route('carrito.agregar', $p->id) }}" method="POST">
-            @csrf
-            <button type="submit" class="btn-add">Agregar al carrito 🛒</button>
-          </form>
+      @forelse($products as $p)
+        <div class="product-card">
+          <img src="{{ $p->image ? asset('storage/'.$p->image) : 'https://placekitten.com/400/300' }}" alt="{{ $p->name }}">
+          <div class="product-info">
+            <h3>{{ $p->name }}</h3>
+            <p>{{ \Illuminate\Support\Str::limit($p->description, 80) }}</p>
+            <p class="price">${{ number_format($p->price, 2) }}</p>
+
+            <form action="{{ route('carrito.agregar') }}" method="POST">
+              @csrf
+              <input type="hidden" name="product_id" value="{{ $p->id }}">
+              <button type="submit" class="btn-add">Agregar al carrito 🛒</button>
+            </form>
+          </div>
         </div>
-      </div>
-      @endforeach
+      @empty
+        <p style="text-align:center; grid-column: 1/-1;">No hay productos disponibles por ahora 🐾</p>
+      @endforelse
     </div>
   </section>
 </div>
