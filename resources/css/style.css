@@ -1,0 +1,197 @@
+/* ---------- PALETA DE COLORES ---------- */
+:root {
+  --azul-claro: #a6dcef;
+  --verde-claro: #b7e4c7;
+  --lila-suave: #d8c7ff;
+  --texto: #2b2b2b;
+  --blanco: #ffffff;
+  --gris-fondo: #f6f8fa;
+  --danger: #f87171;
+}
+
+/* ---------- BASE ---------- */
+body {
+  background: var(--gris-fondo);
+  font-family: "Poppins", sans-serif;
+  color: var(--texto);
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  padding: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  background: linear-gradient(90deg, var(--azul-claro), var(--lila-suave));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #222;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #222;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #444;
+}
+
+.logout-btn {
+  background: var(--verde-claro);
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.logout-btn:hover {
+  background: var(--lila-suave);
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  background: var(--verde-claro);
+  color: #222;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- CARD ---------- */
+.card {
+  background: var(--blanco);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+  margin-bottom: 1.5rem;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* ---------- BOTONES ---------- */
+.btn {
+  background: var(--azul-claro);
+  color: #222;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--lila-suave);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-sm {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.85rem;
+  border-radius: 8px;
+}
+
+/* ---------- INPUTS Y FORMULARIOS ---------- */
+.input-group {
+  margin-bottom: 1rem;
+}
+
+.input-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus {
+  border-color: var(--verde-claro);
+  box-shadow: 0 0 5px var(--azul-claro);
+}
+
+
+/* ---------- TABLAS ---------- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  background: var(--verde-claro);
+  color: #222;
+  padding: 0.8rem;
+  text-align: left;
+}
+
+.table td {
+  padding: 0.6rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.table tr:hover {
+  background: #f9f9f9;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .container {
+    padding: 1rem;
+  }
+
+  .table th,
+  .table td {
+    font-size:0.85rem;
+    }
+}
