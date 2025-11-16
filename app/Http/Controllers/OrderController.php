@@ -99,7 +99,13 @@ class OrderController extends Controller
 
     public function track($id)
     {
+        $methods = [
+            'efectivo' => 'Efectivo',
+            'tarjeta'  => 'Tarjeta de crédito o débito',
+            'paypal'   => 'PayPal',
+            'transferencia' => 'Transferencia bancaria',
+        ];
         $order = Order::with('items.product')->findOrFail($id);
-        return view('orders.track', compact('order'));
+        return view('orders.track', compact('order','methods'));
     }
 }

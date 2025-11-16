@@ -30,14 +30,15 @@ class ProviderController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:50',
-            'email' => 'required|string|max:30',
-            'phone' => 'required|integer|max:8',
-            'address' => 'required|string|max:50',
+            'email' => 'required|email|max:100',
+            'phone' => 'required|digits_between:8,15',
+            'address' => 'required|string|max:100',
         ]);
 
-        Provider::create($request->all());
+        Provider::create($request->only(['name', 'email', 'phone', 'address']));
 
-        return redirect()->route('providers.index')->with('success', 'Proveedor creado correctamente.');
+        return redirect()->route('providers.index')
+                     ->with('success', 'Proveedor creado correctamente.');
     }
 
     /**
@@ -45,7 +46,7 @@ class ProviderController extends Controller
      */
     public function show(Provider $provider)
     {
-        //
+        return view('providers.show', compact('provider'));
     }
 
     /**
@@ -63,15 +64,17 @@ class ProviderController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:50',
-            'email' => 'required|string|max:30',
-            'phone' => 'required|integer|max:8',
-            'address' => 'required|string|max:50',
+            'email' => 'required|email|max:100',
+            'phone' => 'required|digits_between:8,15',
+            'address' => 'required|string|max:100',
         ]);
 
         $provider->update($request->all());
 
-        return redirect()->route('providers.index')->with('success', 'Proveedor actualizado correctamente.');
+        return redirect()->route('providers.index')
+            ->with('success', 'Proveedor actualizado correctamente.');
     }
+
 
     /**
      * Remove the specified resource from storage.
@@ -82,3 +85,4 @@ class ProviderController extends Controller
         return redirect()->route('providers.index')->with('success', 'Proveedor eliminado correctamente.');
     }
 }
+    

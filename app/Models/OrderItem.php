@@ -12,6 +12,7 @@ class OrderItem extends Model
     protected $fillable = [
         'order_id',
         'product_id',
+        'name',
         'quantity',
         'price', // este es el precio unitario del producto en el momento de la compra
     ];

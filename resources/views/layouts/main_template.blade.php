@@ -126,7 +126,7 @@
         <nav class="navbar">
             <ul>
                 <li><a href="{{ route('home') }}">Inicio</a></li>
-                <li><a href="{{ route('products.index') }}">Productos</a></li>
+                <li><a href="{{ route('carrito.agregando') }}">Productos</a></li>
                 <li><a href="{{ route('carrito.index') }}">Carrito 🛒</a></li>
 
                 @auth

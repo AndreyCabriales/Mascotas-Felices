@@ -1,9 +1,10 @@
-@extends('layouts.auth')
-
-@section('title', 'Registro - Mascotas Felices')
-
-@section('content')
-<style>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Mascotas Felices</title>
+    <style>
     :root {
         --color-principal: #6b5b95;
         --color-secundario: #feb236;
@@ -157,4 +158,4 @@
         <p class="link">¿Ya tienes cuenta? <a href="{{ route('login') }}">Inicia sesión</a></p>
     </div>
 </div>
-@endsection
+</html>

@@ -112,8 +112,7 @@
             </div>
         @endforelse
     </div>
-
-    {!-- muestra botón de ir a checkout si hay items en session --}}
+    
     @if(session('cart') && count(session('cart')) > 0)
         <div style="text-align:right; margin-top:1rem;">
             <form action="{{ route('carrito.checkout') }}" method="POST" style="display:inline;">

@@ -11,8 +11,35 @@ class ProductController extends Controller
      */
     public function index()
     {
+
         $products = Product::with('provider')->orderBy('created_at', 'desc')->paginate(15);
+
         return view('products.index', compact('products'));
+    }
+
+        // nuevo método público para buscar / listar catálogo
+    public function catalog(Request $request)
+    {
+        $buscar = trim($request->input('buscar', ''));
+
+        $query = Product::query();
+
+        if ($buscar !== '') {
+            // dividir en palabras y buscar todas (cada palabra debe aparecer en el name)
+            $words = preg_split('/\s+/', $buscar);
+
+            $query->where(function($q) use ($words) {
+                foreach ($words as $word) {
+                    $q->where('name', 'LIKE', "%{$word}%");
+                }
+            });
+
+            // si quieres buscar también en descripción, añade ->orWhere(...) dentro del closure con lógica apropiada
+        }
+
+        $products = $query->orderBy('name')->paginate(12)->withQueryString();
+
+        return view('carrito.agregar', compact('products', 'buscar'));
     }
 
     /**

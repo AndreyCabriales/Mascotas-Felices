@@ -10,6 +10,26 @@ use Illuminate\Support\Facades\DB;
 
 class CarritoController extends Controller
 {
+    public function index(Request $request)
+    {
+        // Obtener el carrito de la sesión
+        $cart = session()->get('cart', []);
+
+        // Si el carrito está vacío, no hay productos
+        if (empty($cart)) {
+            $products = collect(); // colección vacía
+            return view('carrito.index', compact('products'));
+        }
+
+        // Obtener solo los IDs que están en el carrito
+        $ids = array_keys($cart);
+
+        // Buscar esos productos
+        $products = Product::whereIn('id', $ids)->get();
+
+        return view('carrito.index', compact('products'));
+    }
+
     public function agregar(Request $request)
     {
         $request->validate([

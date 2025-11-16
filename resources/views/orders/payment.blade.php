@@ -1,5 +1,5 @@
 
-@extends('layouts.auth')
+@extends('layouts.main_template')
 
 @section('title', 'Método de Pago')
 

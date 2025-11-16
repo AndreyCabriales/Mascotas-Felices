@@ -18,37 +18,44 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.po
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// 🏠 Página principal
-Route::get('/', function () {
-    $products = Product::all();
-    return view('home', compact('products'));
-})->name('home');
-
-// 🛒 Carrito
-Route::get('/carrito', function () {
-    $products = Product::all();
-    return view('carrito.index', compact('products'));
-})->name('carrito.index');
-
 // Reemplazar la ruta GET por POST para agregar al carrito:
 Route::post('/carrito/agregar', [CarritoController::class, 'agregar'])->name('carrito.agregar');
-
-Route::get('/carrito/{id}', function ($id) {
-    $product = Product::findOrFail($id);
-    return view('carrito.show', compact('product'));
-})->name('carrito.show');
 
 // Checkout: crea la orden desde la sesión (requiere auth)
 Route::post('/carrito/checkout', [CarritoController::class, 'checkout'])
     ->name('carrito.checkout')
     ->middleware('auth');
 
-// CRUD principales
-Route::resource('products', ProductController::class);
-Route::resource('users', AuthController::class);
-Route::resource('providers', ProviderController::class);
-Route::resource('orders', OrderController::class);
-Route::get('/orders/{id}/track', [OrderController::class, 'track'])->name('orders.track');
+Route::get('/catalogo', [ProductController::class, 'catalog'])->name('products.catalog');
+
+// 🏠 Página principal user
+Route::get('/', function () {
+    $products = Product::all();
+    return view('home', compact('products'));
+})->name('home');
+
+// 🏠 Página principal admin
+Route::get('/dashboard', function () {
+    $products = Product::all();
+    return view('dashboard', compact('products'));
+})->name('dashboard');
+
+// 🛒 Carrito
+Route::get('/carrito', [CarritoController::class, 'index'])->name('carrito.index');
+
+Route::get('/carrito/agregando', function () {
+    $products = Product::all();
+    return view('carrito.agregar', compact('products'));
+})->name('carrito.agregando');
+
+
+
+Route::get('/carrito/{id}', function ($id) {
+    $product = Product::findOrFail($id);
+    return view('carrito.show', compact('product'));
+})->name('carrito.show');
+
+Route::get('/orders/{id}/track', [OrderController::class, 'track']);
 // Rutas adicionales para pagos
 Route::get('/orders/{order}/payment', [OrderController::class, 'payment'])
     ->name('orders.payment')
@@ -58,4 +65,12 @@ Route::post('/orders/{order}/pay', [OrderController::class, 'pay'])
     ->name('orders.pay')
     ->middleware('auth');
 
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
+// CRUD principales
+Route::resource('products', ProductController::class);
+Route::resource('users', AuthController::class);
+Route::resource('providers', ProviderController::class);
+Route::resource('orders', OrderController::class);
 Route::resource('reports', ReportController::class);
+});
+
