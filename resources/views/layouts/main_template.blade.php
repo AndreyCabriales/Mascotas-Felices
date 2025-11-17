@@ -123,25 +123,29 @@
             <h1>Mascotas Felices</h1>
         </div>
 
-        <nav class="navbar">
-            <ul>
-                <li><a href="{{ route('home') }}">Inicio</a></li>
-                <li><a href="{{ route('carrito.agregando') }}">Productos</a></li>
-                <li><a href="{{ route('carrito.index') }}">Carrito 🛒</a></li>
+       <nav class="navbar">
+    <ul>
+        <li><a href="{{ route('home') }}">Inicio</a></li>
+        <li><a href="{{ route('carrito.agregando') }}">Productos</a></li>
+        <li><a href="{{ route('carrito.index') }}">Carrito 🛒</a></li>
 
-                @auth
-                     <li>
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
-            <button type="submit" class="logout-btn">Cerrar sesión</button>
-        </form>
-    </li>
-                @else
-                    <li><a href="{{ route('login') }}">Iniciar sesión</a></li>
-                    <li><a href="{{ route('register') }}">Registrar</a></li>
-                @endauth
-            </ul>
-        </nav>
+        @auth
+            {{-- 🔥 Nuevo enlace Mi Perfil --}}
+            <li><a href="{{ route('profile.edit') }}">Mi Perfil</a></li>
+
+            <li>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="logout-btn">Cerrar sesión</button>
+                </form>
+            </li>
+        @else
+            <li><a href="{{ route('login') }}">Iniciar sesión</a></li>
+            <li><a href="{{ route('register') }}">Registrar</a></li>
+        @endauth
+    </ul>
+</nav>
+
     </header>
 
     <!-- CONTENIDO PRINCIPAL -->

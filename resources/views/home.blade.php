@@ -182,30 +182,113 @@
     <div class="category">Salud</div>
   </section>
 
-  {{-- PRODUCTOS --}}
-  <section id="products" class="products-section">
-    <h2>Nuestros Productos</h2>
+  {{-- SECCIÓN DE PRODUCTOS --}}
+<section id="products" class="products-section" style="margin-top: 3rem;">
+    <h2 style="text-align:center; font-size:2rem; color:#333;">Nuestros Productos</h2>
 
     <div class="products-grid">
-      @forelse($products as $p)
-        <div class="product-card">
-          <img src="{{ $p->image ? asset('storage/'.$p->image) : 'https://placekitten.com/400/300' }}" alt="{{ $p->name }}">
-          <div class="product-info">
-            <h3>{{ $p->name }}</h3>
-            <p>{{ \Illuminate\Support\Str::limit($p->description, 80) }}</p>
-            <p class="price">${{ number_format($p->price, 2) }}</p>
+        @forelse($products as $p)
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="{{ $p->image ? asset('storage/'.$p->image) : 'https://placedog.net/500/350?random='.rand(1,9999) }}"
+                         alt="{{ $p->name }}">
+                </div>
 
-            <form action="{{ route('carrito.agregar') }}" method="POST">
-              @csrf
-              <input type="hidden" name="product_id" value="{{ $p->id }}">
-              <button type="submit" class="btn-add">Agregar al carrito 🛒</button>
-            </form>
-          </div>
-        </div>
-      @empty
-        <p style="text-align:center; grid-column: 1/-1;">No hay productos disponibles por ahora 🐾</p>
-      @endforelse
+                <div class="product-info">
+                    <h3>{{ $p->name }}</h3>
+                    <p>{{ \Illuminate\Support\Str::limit($p->description, 80) }}</p>
+                    <p class="price">${{ number_format($p->price, 2) }}</p>
+
+                    <form action="{{ route('carrito.agregar') }}" method="POST">
+                        @csrf
+                        <input type="hidden" name="product_id" value="{{ $p->id }}">
+                        <button type="submit" class="btn-add">Agregar al carrito 🛒</button>
+                    </form>
+                </div>
+            </div>
+        @empty
+            <p style="text-align:center; grid-column: 1 / -1;">No hay productos disponibles 🐾</p>
+        @endforelse
     </div>
-  </section>
-</div>
+</section>
+
+{{-- ESTILOS COMPLETOS PARA LAS CARDS --}}
+<style>
+    .products-grid {
+        margin-top: 2rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 2rem;
+        padding: 0 1rem;
+    }
+
+    .product-card {
+        background: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+    }
+
+    .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+    }
+
+    .img-container {
+        width: 100%;
+        height: 200px;
+        overflow: hidden;
+    }
+
+    .img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .product-card:hover img {
+        transform: scale(1.1);
+    }
+
+    .product-info {
+        padding: 1.2rem;
+        text-align: center;
+    }
+
+    .product-info h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        color: #333;
+    }
+
+    .product-info p {
+        font-size: 0.9rem;
+        color: #555;
+    }
+
+    .price {
+        font-weight: bold;
+        font-size: 1.1rem;
+        margin: 0.8rem 0;
+        color: #28a745;
+    }
+
+    .btn-add {
+        background: #ff7f50;
+        color: #fff;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-add:hover {
+        background: #ff5722;
+        transform: scale(1.05);
+    }
+</style>
 @endsection

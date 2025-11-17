@@ -54,15 +54,15 @@ class OrderController extends Controller
     }
 
     public function show(Order $order)
-    {
-        $order->load(['user', 'items.product']);
-
-        if (Auth::id() !== $order->user_id && (Auth::user()->is_admin ?? false) === false) {
-            abort(403);
-        }
-
-        return view('orders.show', compact('order'));
+{
+    // Verifica que el usuario autenticado sea el propietario de la orden
+    if (Auth::id() !== $order->user_id) {
+        abort(403, 'No tienes permiso para ver esta orden.');
     }
+
+    $order->load(['user', 'items.product']);
+    return view('orders.show', compact('order'));
+}
 
     public function payment(Order $order)
     {
@@ -94,7 +94,8 @@ class OrderController extends Controller
         $order->paid_at = now();
         $order->save();
 
-        return redirect()->route('orders.show', $order->id)->with('success', 'Pago registrado correctamente.');
+        return redirect()->route('orders.track', $order->id)
+                 ->with('success', 'Pago registrado correctamente.');
     }
 
     public function track($id)

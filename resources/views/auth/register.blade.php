@@ -114,6 +114,19 @@
     .link a:hover {
         color: var(--color-secundario);
     }
+
+    /* === Añadido: estilo para el enlace de volver al inicio === */
+    .back-link {
+        display: inline-block;
+        margin-top: 0.6rem;
+        text-decoration: none;
+        color: var(--color-principal);
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+    .back-link:hover {
+        color: var(--color-secundario);
+    }
 </style>
 
 <div class="auth-container">
@@ -156,6 +169,11 @@
         </form>
 
         <p class="link">¿Ya tienes cuenta? <a href="{{ route('login') }}">Inicia sesión</a></p>
+
+        {{-- Añadido: enlace para volver al inicio --}}
+        <p class="link">
+            <a href="{{ url('/') }}" class="back-link">← Volver al inicio</a>
+        </p>
     </div>
 </div>
 </html>

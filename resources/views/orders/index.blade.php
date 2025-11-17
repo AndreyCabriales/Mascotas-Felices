@@ -5,7 +5,7 @@
 @section('content')
 <div class="card">
     <h2>Gestión de Ventas</h2>
-    <a href="{{ route('orders.create') }}" class="btn mb-3">➕ Nueva Venta</a>
+    <a href="{{ route('admin.orders.create') }}" class="btn mb-3">➕ Nueva Venta</a>
 
     <table class="table">
         <thead>
@@ -27,9 +27,9 @@
                 <td>${{ number_format($o->unit_price, 2) }}</td>
                 <td>${{ number_format($o->subtotal, 2) }}</td>
                 <td>
-                    <a href="{{ route('orders.show', $p->id) }}" class="btn btn-sm">👁</a>
-                    <a href="{{ route('orders.edit', $p->id) }}" class="btn btn-sm">✏</a>
-                    <form action="{{ route('orders.destroy', $p->id) }}" method="POST" style="display:inline;">
+                    <a href="{{ route('admin.orders.show', $o->id) }}" class="btn btn-sm">👁</a>
+                    <a href="{{ route('admin.orders.edit', $o->id) }}" class="btn btn-sm">✏</a>
+                    <form action="{{ route('admin.orders.destroy', $o->id) }}" method="POST" style="display:inline;">
                         @csrf @method('DELETE')
                         <button type="submit" class="btn btn-sm btn-danger">🗑</button>
                     </form>

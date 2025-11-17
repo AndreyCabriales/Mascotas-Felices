@@ -164,11 +164,6 @@
 </style>
 
 <div class="container">
-
-  {{-- 🔍 Barra de búsqueda --}}
-<form method="GET" action="{{ route('products.catalog') }}" class="search-bar">
-    <input type="text" name="buscar" placeholder="Buscar productos..." value="{{ request('buscar') }}">
-</form>
     
   {{-- CATEGORÍAS --}}
   <section class="categories">

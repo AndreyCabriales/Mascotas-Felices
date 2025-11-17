@@ -9,7 +9,7 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
+   public function up(): void
 {
     Schema::create('users', function (Blueprint $table) {
         $table->id();
@@ -17,12 +17,11 @@ return new class extends Migration
         $table->string('email')->unique();
         $table->timestamp('email_verified_at')->nullable();
         $table->string('password');
-        $table->string('role')->default('user')->after('password');
+        
+        // --- DEJAMOS SOLO UNA COLUMNA 'ROLE' Y ELIMINAMOS EL AFTER ---
+        $table->integer('role')->default(1); 
+        
         $table->rememberToken();
-        
-        // --- AQUÍ ESTÁ LA CORRECCIÓN ---
-        $table->integer('role')->default(1); // Asegura un valor por defecto
-        
         $table->timestamps();
     });
 }

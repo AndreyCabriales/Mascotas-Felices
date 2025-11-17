@@ -120,6 +120,19 @@
         display: block;
         margin-top: 0.4rem;
     }
+
+    /* === Añadido: estilo para el enlace de volver al inicio === */
+    .back-link {
+        display: inline-block;
+        margin-top: 0.6rem;
+        text-decoration: none;
+        color: var(--color-principal);
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+    .back-link:hover {
+        color: var(--color-secundario);
+    }
     </style>
 </head>
 <body>
@@ -158,6 +171,11 @@
 
         <p class="link">¿No tienes cuenta?
             <a href="{{ route('register') }}">Regístrate aquí</a>
+        </p>
+
+        {{-- Añadido: enlace para volver al inicio --}}
+        <p class="link">
+            <a href="{{ url('/') }}" class="back-link">← Volver al inicio</a>
         </p>
     </div>
 </div>
