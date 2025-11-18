@@ -77,14 +77,6 @@
   }
 </style>
 
-<div class="container mt-4">
-    <h2>🛍️ Catálogo de Productos</h2>
-
-    {{-- 🔍 Barra de búsqueda --}}
-    <form method="GET" class="search-bar">
-        <input type="text" name="buscar" placeholder="Buscar productos..." value="{{ request('buscar') }}">
-        <button type="submit">Buscar</button>
-    </form>
 
     {{-- 🧩 Grid de productos --}}
     <div class="row">

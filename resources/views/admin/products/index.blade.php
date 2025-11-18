@@ -5,7 +5,7 @@
 @section('content')
 <div class="card">
     <h2>Gestión de Productos</h2>
-    <a href="{{ route('products.create') }}" class="btn mb-3">➕ Nuevo Producto</a>
+    <a href="{{ route('admin.products.create') }}" class="btn mb-3">➕ Nuevo Producto</a>
 
     <table class="table">
         <thead>
@@ -29,9 +29,9 @@
                 <td>${{ number_format($p->price, 2) }}</td>
                 <td>{{ $p->provider->name ?? 'Sin proveedor' }}</td>
                 <td>
-                    <a href="{{ route('products.show', $p->id) }}" class="btn btn-sm">👁</a>
-                    <a href="{{ route('products.edit', $p->id) }}" class="btn btn-sm">✏</a>
-                    <form action="{{ route('products.destroy', $p->id) }}" method="POST" style="display:inline;">
+                    <a href="{{ route('admin.products.show', $p->id) }}" class="btn btn-sm">👁</a>
+                    <a href="{{ route('admin.products.edit', $p->id) }}" class="btn btn-sm">✏</a>
+                    <form action="{{ route('admin.products.destroy', $p->id) }}" method="POST" style="display:inline;">
                         @csrf @method('DELETE')
                         <button type="submit" class="btn btn-sm btn-danger">🗑</button>
                     </form>

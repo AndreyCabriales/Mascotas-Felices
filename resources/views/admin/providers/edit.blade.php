@@ -5,7 +5,7 @@
 @section('content')
 <div class="card">
     <h2>✏ Editar Proveedor</h2>
-    <form method="POST" action="{{ route('providers.update', $provider->id) }}">
+    <form method="POST" action="{{ route('admin.providers.update', $provider->id) }}">
         @csrf
         @method('PUT')
 
@@ -30,7 +30,7 @@
         </div>
 
         <button type="submit" class="btn">Actualizar</button>
-        <a href="{{ route('providers.index') }}" class="btn" style="background: var(--lila-suave)">Cancelar</a>
+        <a href="{{ route('admin.providers.index') }}" class="btn" style="background: var(--lila-suave)">Cancelar</a>
     </form>
 </div>
 @endsection

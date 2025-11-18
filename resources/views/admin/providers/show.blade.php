@@ -12,8 +12,8 @@
     <p><strong>Dirección:</strong> {{ $provider->address }}</p>
 
     <div style="margin-top: 1.5rem;">
-        <a href="{{ route('providers.edit', $provider->id) }}" class="btn">Editar</a>
-        <a href="{{ route('providers.index') }}" class="btn" style="background: var(--lila-suave)">Volver</a>
+        <a href="{{ route('admin.providers.edit', $provider->id) }}" class="btn">Editar</a>
+        <a href="{{ route('admin.providers.index') }}" class="btn" style="background: var(--lila-suave)">Volver</a>
     </div>
 </div>
 @endsection

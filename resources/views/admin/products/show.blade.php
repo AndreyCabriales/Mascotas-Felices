@@ -13,8 +13,8 @@
     <p><strong>Descripción:</strong> {{ $product->description }}</p>
 
     <div style="margin-top: 1.5rem;">
-        <a href="{{ route('products.edit', $product->id) }}" class="btn">Editar</a>
-        <a href="{{ route('products.index') }}" class="btn" style="background: var(--lila-suave)">Volver</a>
+        <a href="{{ route('admin.products.edit', $product->id) }}" class="btn">Editar</a>
+        <a href="{{ route('admin.products.index') }}" class="btn" style="background: var(--lila-suave)">Volver</a>
     </div>
 </div>
 @endsection

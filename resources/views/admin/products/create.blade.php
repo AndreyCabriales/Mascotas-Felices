@@ -5,7 +5,7 @@
 @section('content')
 <div class="card">
     <h2>➕ Agregar Producto</h2>
-    <form method="POST" action="{{ route('products.store') }}">
+    <form method="POST" action="{{ route('admin.products.store') }}">
         @csrf
 
         <div class="input-group">
@@ -46,7 +46,7 @@
         </div>
 
         <button type="submit" class="btn">Guardar</button>
-        <a href="{{ route('products.index') }}" class="btn" style="background: var(--lila-suave)">Cancelar</a>
+        <a href="{{ route('admin.products.index') }}" class="btn" style="background: var(--lila-suave)">Cancelar</a>
     </form>
 </div>
 @endsection

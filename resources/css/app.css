@@ -1,173 +1,279 @@
-/* 🎨 Paleta de colores principal */
-:root {
-    --color-principal: #6b5b95;
-    --color-secundario: #feb236;
-    --color-fondo: #fdfdfd;
-    --color-texto: #333;
-    --color-borde: #ddd;
+/* ====== Variables de color y base ====== */
+:root{
+  --primary: #6b5b95;        /* morado principal */
+  --accent: #feb236;         /* amarillo/acento */
+  --bg: #fafafa;             /* fondo general */
+  --text: #333;
+  --muted: #777;
+  --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  --glass-shadow: 0 8px 24px rgba(0,0,0,0.08);
 }
 
-/* 🔤 Tipografía y base */
-body {
-    font-family: 'Poppins', sans-serif;
-    background-color: var(--color-fondo);
-    color: var(--color-texto);
-    margin: 0;
-    padding: 0;
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
 }
 
-/* 🧭 Enlaces */
-a {
-    color: var(--color-principal);
-    text-decoration: none;
-    transition: all 0.3s ease;
+/* ====== Header / Navbar fijo ====== */
+.header {
+  position: fixed;
+  left:0; right:0; top:0;
+  height:64px;
+  background:var(--primary);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  z-index:1000;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
 }
 
-a:hover {
-    color: var(--color-secundario);
+.header .brand{
+  font-weight:700;
+  font-size:1.25rem;
+  display:flex;
+  gap:.6rem;
+  align-items:center;
 }
 
-/* 🪪 Tarjetas */
+.header .nav {
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+
+.header a {
+  color:rgba(255,255,255,0.95);
+  text-decoration:none;
+  font-weight:500;
+  padding:6px 10px;
+  border-radius:6px;
+}
+.header a:hover{ background: rgba(255,255,255,0.06) }
+
+/* agrega espacio al contenido para compensar navbar fijo */
+.main-wrapper{ padding-top:92px; }
+
+/* ====== Jumbotron / Hero ====== */
+.hero {
+  max-width:1100px;
+  margin: 18px auto;
+  padding: 56px 40px;
+  border-radius:18px;
+  background: linear-gradient(120deg,#b6e0f4 0%, #cab5ff 100%);
+  box-shadow: var(--glass-shadow);
+  text-align:center;
+}
+
+.hero h1{
+  margin:0 0 12px;
+  color:var(--primary);
+  font-size:2.4rem;
+  font-weight:800;
+  letter-spacing:.3px;
+}
+
+.hero p{
+  margin:0 0 20px;
+  color:var(--muted);
+  max-width:850px;
+  margin-left:auto;
+  margin-right:auto;
+  line-height:1.5;
+}
+
+/* botón del hero */
+.hero .btn-cta{
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:10px;
+  background:#fff;
+  color:var(--primary);
+  font-weight:700;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  text-decoration:none;
+}
+
+/* ====== Píldoras de categoría ====== */
+.categories {
+  text-align:center;
+  margin: 18px 0 36px;
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.pill {
+  background:#e9ffdf; /* suave verde */
+  padding:8px 14px;
+  border-radius:18px;
+  font-weight:600;
+  box-shadow:0 6px 14px rgba(0,0,0,0.04);
+}
+
+/* ====== Productos: grid de cards ====== */
+.products-section{
+  max-width:1100px;
+  margin: 6px auto 80px;
+  padding:0 22px;
+}
+
+.products-grid{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:34px;
+  align-items:start;
+  margin-top:18px;
+}
+
+.product-card{
+  background:#fff;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow: var(--card-shadow);
+  display:flex;
+  flex-direction:column;
+}
+
+/* imagen */
+.product-card .image{
+  width:100%;
+  aspect-ratio: 4 / 3;
+  object-fit:cover;
+  display:block;
+}
+
+/* contenido */
+.product-card .body{
+  padding:18px;
+  text-align:center;
+}
+
+.product-card h3{
+  margin:8px 0 6px;
+  color:var(--primary);
+  font-size:1.05rem;
+}
+
+.product-card p{
+  margin:0 0 12px;
+  color:var(--muted);
+  font-size:0.95rem;
+}
+
+.price {
+  font-weight:700;
+  margin:10px 0 16px;
+  color:#333;
+}
+
+/* botón de compra */
+.product-card .cta {
+  margin: 0 auto 18px;
+  width:85%;
+  text-decoration:none;
+  display:inline-block;
+  padding:10px 14px;
+  border-radius:10px;
+  background: linear-gradient(90deg, #ff8a65, #ff7043);
+  color:#fff;
+  font-weight:700;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* ====== Sección administrativa / tarjetas (tabla dentro de .card) ====== */
 .card {
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-    padding: 1.5rem 2rem;
-    margin: 1.5rem auto;
-    max-width: 700px;
+  background:#fff;
+  border-radius:12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+  padding: 22px;
+  margin: 30px auto;
+  max-width:1000px;
 }
 
-/* 🧾 Encabezados */
-h1, h2, h3 {
-    color: var(--color-principal);
-    margin-bottom: 1rem;
+/* tabla con estilo "chip" en encabezado */
+.table-wrapper{
+  overflow-x:auto;
 }
 
-/* 🧍 Formularios */
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:720px;
+  background:transparent;
 }
 
-.input-group {
-    display: flex;
-    flex-direction: column;
+thead th{
+  background: var(--primary);
+  color:#fff;
+  text-align:left;
+  padding:14px 18px;
+  font-weight:700;
+  font-size:0.95rem;
 }
 
-label {
-    font-weight: 600;
-    color: var(--color-principal);
-    margin-bottom: 5px;
+tbody td{
+  background:#fff;
+  color:var(--text);
+  padding:20px 18px;
+  border-bottom:1px solid #eee;
+  vertical-align:middle;
+  font-size:0.95rem;
 }
 
-input, textarea, select {
-    padding: 10px 12px;
-    border: 1px solid var(--color-borde);
-    border-radius: 6px;
-    font-size: 1rem;
-    outline: none;
-    transition: border-color 0.3s ease;
+/* acciones en columna */
+.actions .btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:38px;
+  height:38px;
+  border-radius:8px;
+  font-size:0.9rem;
+  margin-left:6px;
 }
 
-input:focus, textarea:focus, select:focus {
-    border-color: var(--color-principal);
+/* separar filas visualmente */
+tbody tr + tr td { border-top: 10px solid transparent; }
+
+/* pequeño separador (línea) */
+.separator {
+  height:1px;
+  background:#efefef;
+  margin:18px 0;
 }
 
-/* 🧈 Botones */
-.btn {
-    display: inline-block;
-    background-color: var(--color-principal);
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    padding: 10px 18px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-align: center;
+/* ====== Footer ====== */
+footer{
+  background:var(--primary);
+  color:#fff;
+  padding:28px 12px;
+  text-align:center;
+  border-top:4px solid var(--accent);
 }
 
-.btn:hover {
-    background-color: var(--color-secundario);
-    color: #222;
+/* ====== Responsive ====== */
+@media (max-width: 1000px){
+  .products-grid{ grid-template-columns: repeat(1, 1fr); gap:26px; padding:0 12px; }
+  .hero{ margin: 14px 18px; padding:36px 20px; border-radius:14px;}
+  .products-section{ padding:0 18px;}
 }
 
-/* Botón secundario */
-.btn-secondary {
-    background-color: var(--color-secundario);
-    color: #222;
-}
-
-.btn-secondary:hover {
-    background-color: var(--color-principal);
-    color: #fff;
-}
-
-/* 🧾 Tablas */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 1.5rem;
-    background: #fff;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-th, td {
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--color-borde);
-    text-align: left;
-}
-
-th {
-    background-color: var(--color-principal);
-    color: #fff;
-}
-
-tr:hover {
-    background-color: #f9f9f9;
-}
-
-/* 🧠 Alertas / mensajes */
-.alert {
-    padding: 12px 18px;
-    border-radius: 8px;
-    margin: 1rem 0;
-    font-weight: 500;
-}
-
-.alert-success {
-    background-color: #d4edda;
-    color: #155724;
-}
-
-.alert-error {
-    background-color: #f8d7da;
-    color: #721c24;
-}
-
-/* 🦶 Footer */
-footer {
-    text-align: center;
-    padding: 1rem 0;
-    background: var(--color-principal);
-    color: #fff;
-    font-size: 0.9rem;
-    border-top: 3px solid var(--color-secundario);
-}
-
-/* 📱 Responsive */
-@media (max-width: 600px) {
-    .card {
-        padding: 1rem;
-    }
-
-    table, th, td {
-        font-size: 0.9rem;
-    }
-
-    input, textarea, select {
-        font-size: 0.9rem;
-    }
+@media (max-width: 640px){
+  .header{ padding:0 14px; height:56px;}
+  .hero h1{ font-size:1.6rem;}
+  .hero p{ font-size:0.95rem;}
+  .products-grid{ gap:18px; }
+  .product-card .body{ padding:12px; }
+  .card{ padding:14px; margin:18px 12px;}
+  .table-wrapper{ min-width:unset; }
+  table{ min-width:unset; font-size:0.92rem;}
 }

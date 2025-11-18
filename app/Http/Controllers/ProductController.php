@@ -14,7 +14,7 @@ class ProductController extends Controller
 
         $products = Product::with('provider')->orderBy('created_at', 'desc')->paginate(15);
 
-        return view('products.index', compact('products'));
+        return view('admin.products.index', compact('products'));
     }
 
         // nuevo método público para buscar / listar catálogo
@@ -48,7 +48,7 @@ class ProductController extends Controller
     public function create()
     {
         $providers = \App\Models\Provider::all();
-        return view('products.create', compact('providers'));
+        return view('admin.products.create', compact('providers'));
     }
 
     /**
@@ -67,7 +67,7 @@ class ProductController extends Controller
 
         Product::create($request->all());
 
-        return redirect()->route('products.index')->with('success', 'Producto creado correctamente.');
+        return redirect()->route('admin.products.index')->with('success', 'Producto creado correctamente.');
     }
 
 
@@ -76,7 +76,7 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
-        return view('products.show', compact('product'));
+        return view('admin.products.show', compact('product'));
     }
 
     /**
@@ -85,7 +85,7 @@ class ProductController extends Controller
     public function edit(Product $product)
     {
         $providers = \App\Models\Provider::all();
-        return view('products.edit', compact('product', 'providers'));
+        return view('admin.products.edit', compact('product', 'providers'));
     }
 
     /**
@@ -104,7 +104,7 @@ class ProductController extends Controller
 
         $product->update($request->all());
 
-        return redirect()->route('products.index')->with('success', 'Producto actualizado correctamente.');
+        return redirect()->route('admin.products.index')->with('success', 'Producto actualizado correctamente.');
     }
 
     /**
@@ -113,6 +113,6 @@ class ProductController extends Controller
     public function destroy(Product $product)
     {
         $product->delete();
-        return redirect()->route('products.index')->with('success', 'Producto eliminado correctamente.');
+        return redirect()->route('admin.products.index')->with('success', 'Producto eliminado correctamente.');
     }
 }

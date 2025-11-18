@@ -12,7 +12,7 @@ class ProviderController extends Controller
     public function index()
     {
         $providers = Provider::orderBy('created_at', 'desc')->paginate(15);
-        return view('providers.index', compact('providers'));
+        return view('admin.providers.index', compact('providers'));
     }
 
     /**
@@ -20,7 +20,7 @@ class ProviderController extends Controller
      */
     public function create()
     {
-        return view('providers.create');
+        return view('admin.providers.create');
     }
 
     /**
@@ -37,7 +37,7 @@ class ProviderController extends Controller
 
         Provider::create($request->only(['name', 'email', 'phone', 'address']));
 
-        return redirect()->route('providers.index')
+        return redirect()->route('admin.providers.index')
                      ->with('success', 'Proveedor creado correctamente.');
     }
 
@@ -46,7 +46,7 @@ class ProviderController extends Controller
      */
     public function show(Provider $provider)
     {
-        return view('providers.show', compact('provider'));
+        return view('admin.providers.show', compact('provider'));
     }
 
     /**
@@ -54,7 +54,7 @@ class ProviderController extends Controller
      */
     public function edit(Provider $provider)
     {
-        return view('providers.edit', compact('provider'));
+        return view('admin.providers.edit', compact('provider'));
     }
 
     /**
@@ -71,7 +71,7 @@ class ProviderController extends Controller
 
         $provider->update($request->all());
 
-        return redirect()->route('providers.index')
+        return redirect()->route('admin.providers.index')
             ->with('success', 'Proveedor actualizado correctamente.');
     }
 
@@ -82,7 +82,7 @@ class ProviderController extends Controller
     public function destroy(Provider $provider)
     {
         $provider->delete();
-        return redirect()->route('providers.index')->with('success', 'Proveedor eliminado correctamente.');
+        return redirect()->route('admin.providers.index')->with('success', 'Proveedor eliminado correctamente.');
     }
 }
     

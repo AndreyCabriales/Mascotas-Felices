@@ -9,6 +9,13 @@ use App\Http\Controllers\CarritoController;
 use App\Http\Controllers\UserController;
 use App\Models\Product;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+
+Route::get('/test-auth', function () {
+    return Auth::check() 
+        ? 'Usuario autenticado. role_id = ' . Auth::user()->role_id
+        : 'NO AUTENTICADO';
+});
 
 // 🔐 Rutas de autenticación
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
@@ -25,11 +32,6 @@ Route::get('/', function () {
     return view('home', compact('products'));
 })->name('home');
 
-// 🏠 Página principal admin
-Route::get('/dashboard', function () {
-    $products = Product::all();
-    return view('dashboard', compact('products'));
-})->name('dashboard');
 
 // 🛒 Carrito
 Route::get('/carrito', [CarritoController::class, 'index'])->name('carrito.index');
@@ -37,6 +39,8 @@ Route::get('/carrito/agregando', function () {
     $products = Product::all();
     return view('carrito.agregar', compact('products'));
 })->name('carrito.agregando');
+
+Route::get('/catalogo', [ProductController::class, 'catalog'])->name('products.catalog');
 
 Route::get('/carrito/{id}', function ($id) {
     $product = Product::findOrFail($id);
@@ -55,10 +59,13 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/orders/{id}/track', [OrderController::class, 'track'])->name('orders.track');
 });
 
-// 🌟 Rutas admin (solo auth, sin rol)
 Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () {
+    Route::get('/dashboard', function () {
+        $products = Product::all();
+        return view('dashboard', compact('products'));
+    })->name('dashboard');
+
     Route::resource('products', ProductController::class);
-    Route::resource('users', AuthController::class); 
     Route::resource('providers', ProviderController::class);
     Route::resource('orders', OrderController::class);
     Route::resource('reports', ReportController::class);
@@ -68,4 +75,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () 
 Route::middleware(['auth'])->group(function () {
     Route::get('/perfil', [UserController::class, 'edit'])->name('profile.edit');
     Route::put('/perfil', [UserController::class, 'update'])->name('profile.update');
+});
+
+Route::get('/debug-isadmin', function () {
+    return response()->json([
+        'class_exists' => class_exists(\App\Http\Middleware\IsAdmin::class),
+        'kernel_has_key' => array_key_exists('is_admin', (new \ReflectionClass(\App\Http\Kernel::class))->getDefaultProperties()['routeMiddleware'] ?? []),
+    ]);
 });

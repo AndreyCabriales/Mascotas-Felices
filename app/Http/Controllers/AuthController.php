@@ -18,23 +18,32 @@ class AuthController extends Controller
     }
 
     // Procesar login
-    public function login(Request $request)
-    {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
-        ]);
+public function login(Request $request)
+{
+    $credentials = $request->validate([
+        'email' => ['required', 'email'],
+        'password' => ['required'],
+    ]);
 
-        if (Auth::attempt($credentials)) {
-    $request->session()->regenerate();
-    // Redirige SIEMPRE al home
-    return redirect()->route('home');
+    if (Auth::attempt($credentials)) {
+        $request->session()->regenerate();
+
+        $user = Auth::user();
+
+        // 🔥 ADMIN → dashboard
+        if ($user->role_id == 1) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        // 👤 USER → home
+        return redirect()->route('home');
+    }
+
+    return back()->withErrors([
+        'email' => 'Credenciales inválidas o usuario no encontrado.',
+    ])->onlyInput('email');
 }
 
-        return back()->withErrors([
-            'email' => 'Credenciales inválidas o usuario no encontrado.',
-        ])->onlyInput('email');
-    }
 
     // Mostrar formulario de registro
     public function showRegisterForm()
@@ -49,6 +58,7 @@ class AuthController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|unique:users,email',
             'password' => 'required|string|min:6|confirmed',
+            
         ]);
 
         try {
@@ -56,6 +66,7 @@ class AuthController extends Controller
                 'name' => $data['name'],
                 'email' => $data['email'],
                 'password' => Hash::make($data['password']),
+                'role_id' => 2,
             ]);
         } catch (QueryException $e) {
             Log::error('Error al crear usuario: ' . $e->getMessage());

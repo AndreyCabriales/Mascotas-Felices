@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Mascotas Felices')</title>
-   @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+   @vite(['resources/css/style.css', 'resources/js/app.js'])
 </head>
 <body>
     <!-- Navbar superior -->
@@ -14,11 +15,10 @@
         </div>
         <ul class="nav-links">
             <li><a href="{{ route('home') }}">Inicio</a></li>
-            <li><a href="{{ route('products.index') }}">Productos</a></li>
-            <li><a href="{{ route('users.index') }}">Clientes</a></li>
-            <li><a href="{{ route('providers.index') }}">Proveedores</a></li>
-            <li><a href="{{ route('orders.index') }}">Ventas</a></li>
-            <li><a href="{{ route('reports.index') }}">Reportes</a></li>
+            <li><a href="{{ route('admin.products.index') }}">Productos</a></li>
+            <li><a href="{{ route('admin.providers.index') }}">Proveedores</a></li>
+            <li><a href="{{ route('admin.orders.index') }}">Ventas</a></li>
+            <li><a href="{{ route('admin.reports.index') }}">Reportes</a></li>
         </ul>
         <div class="nav-right">
             <form action="{{ route('logout') }}" method="POST">
@@ -33,9 +33,5 @@
         @yield('content')
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <p>© 2025 Mascotas Felices — Sistema de Gestión Multiplataforma</p>
-    </footer>
 </body>
 </html>

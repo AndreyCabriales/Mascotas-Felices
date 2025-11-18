@@ -164,7 +164,14 @@
 </style>
 
 <div class="container">
-    
+<div class="container mt-4">
+    <h2>🛍️ Catálogo de Productos</h2>
+
+    {{-- 🔍 Barra de búsqueda --}}
+<form method="GET" action="{{ route('products.catalog') }}" class="search-bar">
+    <input type="text" name="buscar" placeholder="Buscar productos..." value="{{ request('buscar') }}">
+</form>
+
   {{-- CATEGORÍAS --}}
   <section class="categories">
     <div class="category">Alimentos</div>
@@ -199,5 +206,6 @@
       @endforelse
     </div>
   </section>
+</div>
 </div>
 @endsection
