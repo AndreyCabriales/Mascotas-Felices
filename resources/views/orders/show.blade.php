@@ -20,6 +20,6 @@
         @endforeach
     </ul>
 
-    <a href="{{ route('admin.orders.index') }}" class="btn">Volver a la lista</a>
+    <a href="{{ route('home') }}" class="btn">Volver a la lista</a>
 </div>
 @endsection

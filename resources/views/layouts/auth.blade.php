@@ -18,7 +18,6 @@
             <li><a href="{{ route('admin.products.index') }}">Productos</a></li>
             <li><a href="{{ route('admin.providers.index') }}">Proveedores</a></li>
             <li><a href="{{ route('admin.orders.index') }}">Ventas</a></li>
-            <li><a href="{{ route('admin.reports.index') }}">Reportes</a></li>
         </ul>
         <div class="nav-right">
             <form action="{{ route('logout') }}" method="POST">

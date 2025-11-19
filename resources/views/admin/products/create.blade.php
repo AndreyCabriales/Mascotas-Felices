@@ -1,4 +1,4 @@
-@extends('layouts.main_template')
+@extends('layouts.auth')
 
 @section('title', 'Agregar Producto')
 

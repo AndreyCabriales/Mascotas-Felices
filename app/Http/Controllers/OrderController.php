@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Models\OrderItem;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -12,8 +13,9 @@ class OrderController extends Controller
 {
     public function index()
     {
-        $orders = Order::with(['user', 'items.product'])->orderBy('created_at', 'desc')->paginate(15);
-        return view('orders.index', compact('orders'));
+        $orders = OrderItem::orderBy('created_at', 'desc')->paginate(15);
+        $order = Order::with(['user', 'items.product'])->orderBy('created_at', 'desc')->paginate(15);
+        return view('orders.index', compact('order','orders'));
     }
 
     public function create()

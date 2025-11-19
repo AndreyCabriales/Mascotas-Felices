@@ -5,7 +5,6 @@
 @section('content')
 <div class="card">
     <h2>Gestión de Ventas</h2>
-    <a href="{{ route('admin.orders.create') }}" class="btn mb-3">➕ Nueva Venta</a>
 
     <table class="table">
         <thead>
@@ -21,9 +20,9 @@
         <tbody>
             @foreach ($orders as $o)
             <tr>
-                <td>{{ $o->user_id }}</td>
+                <td>{{ $o->order_id }}</td>
                 <td>{{ $o->product_id }}</td>
-                <td>${{ number_format($o->quantity, 2) }}</td>
+                <td>{{ $o->quantity }}</td>
                 <td>${{ number_format($o->unit_price, 2) }}</td>
                 <td>${{ number_format($o->subtotal, 2) }}</td>
                 <td>

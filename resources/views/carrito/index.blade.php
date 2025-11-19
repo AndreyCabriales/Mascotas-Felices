@@ -76,8 +76,6 @@
     margin-bottom: 1.5rem;
   }
 </style>
-
-
     {{-- 🧩 Grid de productos --}}
     <div class="row">
         @forelse($products as $p)
